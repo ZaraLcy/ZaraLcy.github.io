@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歷年演講地圖｜水豚君中醫師 Frank Lee</title>
+<meta name="description" content="Frank Lee 2016–2026 年的中醫演講，依五條主題線與年份整理成一張地圖。">
+<meta property="og:title" content="歷年演講地圖｜水豚君中醫師 Frank Lee">
+<meta property="og:description" content="2016–2026 年的中醫演講，依五條主題線與年份整理。">
+<meta property="og:image" content="https://zaralcy.github.io/assets/hero.jpg">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14;--panel:#0c1224;--line:#1d2a4a;--text:#e6ecff;--dim:#8a97bd;
+  --cyan:#29e7ff;--magenta:#ff3ea5;--amber:#ffb454;
+  --A:#ffb454;--B:#29e7ff;--C:#ff3ea5;--D:#5dffb0;--E:#b59cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(41,231,255,.05) 1px,transparent 1px) 0 0/100% 44px,
+    linear-gradient(90deg,rgba(41,231,255,.05) 1px,transparent 1px) 0 0/44px 100%,
+    radial-gradient(900px 500px at 85% -10%,rgba(255,62,165,.16),transparent 60%),
+    radial-gradient(800px 500px at 0% 30%,rgba(41,231,255,.10),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.mono{font-family:"Share Tech Mono","Chakra Petch",ui-monospace,monospace;letter-spacing:.08em}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 72px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;color:var(--dim);font-size:12px}
+.bar a{color:var(--cyan);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:#fff;outline:none}
+.tag{display:inline-block;font-size:12px;color:var(--bg);background:var(--cyan);padding:2px 18px 2px 10px;font-weight:700;margin-bottom:14px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+h1{margin:0;font-weight:900;line-height:1.2;font-size:clamp(30px,6vw,52px);
+  text-shadow:2px 0 var(--magenta),-2px 0 var(--cyan),0 0 24px rgba(41,231,255,.35)}
+.lead{margin:14px 0 0;color:#cfd8f5;max-width:34em}
+.basis{margin:16px 0 0;font-size:13.5px;color:var(--dim);border-left:3px solid var(--line);padding-left:12px;max-width:40em}
+header.top{padding:28px 0 8px}
+
+.sec{margin-top:44px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sec-h .mono{color:var(--magenta);font-size:13px}
+.sec-h h2{margin:0;font-size:20px;font-weight:700}
+.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.hint{color:var(--dim);font-size:14px;margin:0 0 14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text);
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.chip i{width:10px;height:10px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.chip[aria-pressed="false"]{opacity:.4}
+.chip:hover,.chip:focus-visible{border-color:var(--c);outline:none}
+
+.grid{overflow-x:auto;background:var(--panel);border:1px solid var(--line);padding:14px 12px}
+.grid table{border-collapse:collapse;width:100%;min-width:340px;font-variant-numeric:tabular-nums}
+.grid th{font-weight:500;font-size:12px;color:var(--dim);padding:2px 4px;text-align:center}
+.grid th.yr{text-align:right;padding-right:12px;width:52px;font-family:"Share Tech Mono",monospace;color:var(--cyan)}
+.grid td{text-align:center;height:36px;padding:0}
+.dot{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);
+  color:#070a14;font-size:11px;font-weight:700;box-shadow:0 0 14px -2px var(--c)}
+.gridnote{font-size:13px;color:var(--dim);margin:10px 0 0}
+
+.year{display:grid;grid-template-columns:60px 1fr;gap:0 12px;margin-top:20px}
+.year>h3{margin:0;font-family:"Share Tech Mono",monospace;font-size:20px;color:var(--cyan);
+  text-shadow:0 0 12px rgba(41,231,255,.5);position:sticky;top:8px;align-self:start;padding-top:10px}
+.nodes{display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line);padding-left:14px}
+.node{background:var(--panel);border:1px solid var(--line);padding:12px 16px;position:relative;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.node::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dim)}
+.meta b{color:var(--c);font-weight:700}
+.node h4{margin:2px 0 4px;font-size:17px;line-height:1.45}
+.claim{margin:0;font-size:14.5px;color:#cfd8f5}
+.badge{font-size:11px;border:1px solid var(--line);padding:0 6px;margin-left:8px;color:var(--dim);font-weight:400;white-space:nowrap}
+.watch{display:inline-block;margin-top:8px;color:var(--c);text-decoration:none;font-size:13px;border-bottom:1px solid currentColor}
+.watch:hover,.watch:focus-visible{color:#fff;outline:none}
+
+.note{margin-top:44px;border-left:3px solid var(--amber);padding:12px 18px;background:rgba(255,180,84,.06);color:#d9dff5;font-size:14px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--cyan);text-decoration:none}
+@media (max-width:600px){.year{grid-template-columns:1fr}.year>h3{position:static;padding:0 0 6px}.nodes{padding-left:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar mono">
+    <a href="./">← 水豚君中醫師</a>
+    <span>TALKS.MAP // 2016–2026</span>
+  </div>
+
+  <header class="top">
+    <span class="tag mono">ARCHIVE</span>
+    <h1>歷年演講地圖</h1>
+    <p class="lead">2016 到 2026 年，大約一百場演講與帶狀課程，依五條主題線和年份排在一起。</p>
+    <p class="basis">這張圖是依演講清單與投影片標題整理的摘要，每場只有一句話。完整內容以當場的演講與講義為準。</p>
+  </header>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><span class="mono">01 //</span><h2>五條線各在哪幾年長</h2></div>
+    <p class="hint">圓點裡的數字是那一年、那條線的場次（約略值）。點線名可以篩選整頁。</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid"><table id="grid"></table></div>
+    <p class="gridnote">2020 年的內經、2021–2023 年的中藏經、2024 年的傷寒論，都是每月或隔週一講的帶狀課程。</p>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-h"><span class="mono">02 //</span><h2>時間軸</h2></div>
+    <div id="years"></div>
+  </section>
+
+  <p class="note">這些演講是給中醫學生與臨床醫師的教學內容，不是個別的醫療建議。有類似狀況請找中醫師評估，不要自行用藥。</p>
+
+  <footer class="mono">
+    <span>© <span id="y">2026</span> FRANK LEE · 水豚君中醫師</span>
+    <a href="./">回首頁 →</a>
+  </footer>
+</div>
+<script>
+// 公開版要不要顯示邀請單位：改成 false 就整頁不顯示
+const SHOW_UNIT=true;
+const LINES={A:"讀法與知識架構",B:"內經生理：水與陰質",C:"傷寒論淺注與六氣合化",D:"中藏經與藏府",E:"AI 與病機鏈"};
+const SHORT={A:"讀法",B:"內經生理",C:"傷寒淺注",D:"中藏經",E:"AI"};
+const PL="https://www.youtube.com/playlist?list=PL66rBhMJVOWZx9kvZC2MSF0yYjnFNqnBs";
+// l 主題線；y 排在哪一年；d 日期；t 題目；u 單位（空字串＝不顯示）；n 各年場次；c 一句話；s 系列；v 錄影連結
+const NODES=[
+{l:"A",y:2016,d:"2016-04",t:"直讀中醫原典的力量",u:"中醫系學會教學部",n:{2016:1},c:"直讀就是依語義分段、把成見先放進括弧，再加上文字學工具；用解精微論、難經、傷寒論各示範一次。"},
+{l:"A",y:2016,d:"2016-10",t:"為自己預約一場傳統醫學的旅行",u:"中醫系",n:{2016:1},c:""},
+{l:"A",y:2017,d:"2017-06",t:"思之思之，又重思之",u:"弘景醫學會新生班",n:{2017:1},c:"自學典籍需要文字學、文獻學、詮釋學循環這些人文學工具。"},
+{l:"A",y:2019,d:"2019-08",t:"傷寒論直讀法：病例討論",u:"",n:{2019:1},c:"一段條文配三組古今醫案對照，「條文→醫案」之後成為固定的格式。"},
+{l:"C",y:2019,d:"2019-08",t:"六氣合化理論（初講）",u:"",n:{2019:1},c:"先讀六微旨大論的本標中氣，再用它讀內經的消渴條文和《金匱要略淺注》消渴篇。"},
+{l:"B",y:2019,d:"2019-10",t:"倉廩與水泉",u:"北港媽祖醫院中醫部（2021-11 於中山醫院重講）",n:{2019:1,2021:1},c:"從脈要精微論讀出倉廩與「中之守」，接到問診的三大重點。"},
+{l:"A",y:2020,d:"2020-03",t:"內經條文討論導論",u:"附醫中醫部",n:{2020:1},c:"新手醫師的困境要靠建立個人知識架構來解；先講診間流程，再講條文怎麼拆。"},
+{l:"B",y:2020,d:"2020-04 至 12",t:"內經討論系列（約 10 講）",u:"附醫中醫部",n:{2020:9},c:"經脈別論、五癃津液別、解精微論、經水、海論、營衛生會、本神，逐篇拆條文。",s:1},
+{l:"B",y:2020,d:"2020-08",t:"內經眼科芻議",u:"北港媽祖醫院中醫部（2024-11 於林口長庚重講）",n:{2020:2,2024:1},c:"把內經眼科條文分成發生學、路徑、灌流物質、功能、診斷、病理、治療七欄來讀。"},
+{l:"D",y:2021,d:"2021-03 至 2025-01",t:"《中藏經》課程（29 講）",u:"附醫內專課程",n:{2021:7,2022:10,2023:6,2024:1,2025:1},c:"導論談系統思考，之後按肝膽、心、小腸、脾胃、肺、大腸、腎、膀胱一藏一藏讀：總綱、生死逆順、虛實寒熱。",s:1,v:PL,vt:"看課程錄影（YouTube 播放清單）"},
+{l:"B",y:2022,d:"2022-03",t:"水所從行",u:"長庚大學光亞復古社",n:{2022:1},c:"用「水庫模型」講水的源頭與通路，主張從讀醫案建立中醫式的診斷邏輯。"},
+{l:"C",y:2022,d:"2022-05",t:"傷寒論三家注與臨床",u:"",n:{2022:1},c:"每個注家都有自己的思考框架；用三個提問檢視自己的臨床體系是怎麼構成的。"},
+{l:"B",y:2022,d:"2022-06",t:"內經津液與血的生理與應用",u:"",n:{2022:1},c:"津液與血各分正常生理、異常生理兩段；後半講卡片盒筆記法。"},
+{l:"A",y:2022,d:"2022-08",t:"新生班學習方法論",u:"弘景醫學會新生班",n:{2022:1},c:"兩個步驟：先用自己的話解釋條文，再做醫案對照。"},
+{l:"C",y:2022,d:"2022-11 至 2023-05",t:"《傷寒論淺注》導讀（6 講）",u:"肝病醫學會傷寒帶狀課程",n:{2022:2,2023:4},c:"讀法篇、六氣合化、桂枝湯系、大黃甘草湯系、梔子豉湯、少陰病：先建立讀法與生理，再按方劑家族走。",s:1},
+{l:"C",y:2023,d:"2023-02",t:"如何學習中醫生理學以及讀書方法",u:"",n:{2023:1},c:"拿桂枝湯條文當教材，示範一套圖解工具，再用它分析桂枝湯的加減。"},
+{l:"B",y:2023,d:"2023-02",t:"水所從行（病理版）",u:"",n:{2023:1},c:""},
+{l:"A",y:2023,d:"2023-03",t:"病例檢討流程的系統化策略",u:"嘉義長庚中醫部",n:{2023:1},c:"盤點核心書單、建立個人的學習流程與第二大腦，以《古今醫案按》為例。"},
+{l:"C",y:2023,d:"2023-07",t:"經方學習策略與中醫生理基礎",u:"義大",n:{2023:1},c:"把醫師養成類比成機器學習：好的資料集就是核心書單，接著談怎麼學這份資料集。"},
+{l:"E",y:2023,d:"2023-08 至 10",t:"ChatGPT 在中醫上的應用／Promptbook for TCM Learning",u:"台中慈濟中醫、林口長庚",n:{2023:2},c:"先介紹語言模型，再給一本分門別類的提示語目錄：典籍、理論、白話翻譯與摘要、臨床。"},
+{l:"A",y:2023,d:"2023-10",t:"中醫臨床的學習與討論方法",u:"林口光亞",n:{2023:1},c:""},
+{l:"E",y:2024,d:"2024-02 至 11",t:"傳統與創新／LLM 與中醫學習／AI 與生活的應用",u:"北市聯、中國醫大中醫系等",n:{2024:3},c:"Promptbook 的架構加上新工具的示範，開始把 AI 的用法指向研究。"},
+{l:"B",y:2024,d:"2024-03",t:"用電路圖來整理內經生理路徑",u:"大醫精誠",n:{2024:1},c:"先教邏輯符號，再把內經條文畫成可以「通電」的電路。"},
+{l:"C",y:2024,d:"2024-03 至 04",t:"《傷寒論淺注》與內經的生理架構、病理架構",u:"建旭讀書會",n:{2024:2},c:"氣作為動力，陰質看生成、循環、布散、移除是否均勻；六氣合化是這個架構的運作原理。"},
+{l:"B",y:2024,d:"2024-05",t:"難病的臨床思路邏輯／認識內經的難病",u:"中醫急重症",n:{2024:2},c:"伏梁、水病、鼓脹、膚脹、腸覃、石瘕：典籍條文是對臨床現場病理的記認。"},
+{l:"C",y:2024,d:"2024-06 至 12",t:"《傷寒論淺注》導讀（10 講）",u:"台南市立帶狀課程",n:{2024:10},c:"同一套課從 6 講擴成 10 講：讀法分上下，六氣合化、桂枝湯、大黃甘草湯、梔子豉湯各兩講。",s:1},
+{l:"B",y:2024,d:"2024-11、2026-11",t:"靈樞本神篇／本神篇與失眠證治",u:"林口長庚、附醫",n:{2024:1,2026:1},c:"精神寄附於流動的身體；五藏的虛實決定神的表現，所以先調物質基礎。"},
+{l:"D",y:2025,d:"2025-04、2025-11",t:"《慎柔五書》導讀",u:"光亞",n:{2025:2},c:"從虛損、癆瘵讀起，整理血的病理狀態。"},
+{l:"C",y:2025,d:"2025-04",t:"六氣合化理論",u:"三一講堂",n:{2025:1},c:"寒熱、燥濕、風火三組互對，加上本標中氣與開闔樞；消渴成為風火相煽的一個例子。",v:"https://youtu.be/XzV_52hNTfU",vt:"看演講錄影（YouTube）"},
+{l:"D",y:2025,d:"2025-06 至 10",t:"《中藏經》（10 講）",u:"台南市立帶狀課程",n:{2025:10},c:"第一講先談像史家一般閱讀與文本年代，再從人法天地論讀起，最後一講是三焦論。",s:1},
+{l:"E",y:2025,d:"2025-08",t:"中醫與 AI 的發展未來／面向 AI 共生時代",u:"亞大醫院中醫科、桃園長庚",n:{2025:2},c:"先問中醫領域的本業是什麼，再示範深度研究、虛擬病人模擬與因果樹。"},
+{l:"E",y:2026,d:"2026-02",t:"醫者的因果觀：因果推理與病機鏈",u:"中醫臨床醫學會",n:{2026:1},c:"相關不是因果；病機鏈是可以推理、可以演化的因果結構。"},
+{l:"E",y:2026,d:"2026-03",t:"結構化病機思考（醫學插圖）",u:"長庚",n:{2026:1},c:"把病機鏈畫成圖：圖解從手工工具變成可以交給模型生成。"}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const on=new Set(Object.keys(LINES));
+const $=id=>document.getElementById(id);
+function chips(){$("chips").innerHTML=Object.entries(LINES).map(([k,v])=>`<button class="chip" type="button" data-l="${k}" aria-pressed="${on.has(k)}" style="--c:var(--${k})"><i></i>${esc(v)}</button>`).join("")}
+function grid(){const ks=Object.keys(LINES);
+ let h="<tr><th></th>"+ks.map(k=>`<th scope="col">${esc(SHORT[k])}</th>`).join("")+"</tr>";
+ for(let y=2016;y<=2026;y++){h+=`<tr><th class="yr" scope="row">${y}</th>`;
+  for(const k of ks){const n=NODES.filter(o=>o.l===k).reduce((a,o)=>a+(o.n[y]||0),0);
+   const d=n?Math.round(16+Math.sqrt(n)*5):0;
+   h+=`<td>${n&&on.has(k)?`<span class="dot" style="--c:var(--${k});width:${d}px;height:${d}px" title="${y} 年 ${esc(LINES[k])}：約 ${n} 場">${n}</span>`:""}</td>`}
+  h+="</tr>"}
+ $("grid").innerHTML=h}
+function years(){let h="";
+ for(let y=2016;y<=2026;y++){const ns=NODES.filter(o=>o.y===y&&on.has(o.l));if(!ns.length)continue;
+  h+=`<div class="year"><h3>${y}</h3><div class="nodes">`+ns.map(o=>`<article class="node" style="--c:var(--${o.l})"><div class="meta"><b>${esc(LINES[o.l])}</b><span>${esc(o.d)}</span>${SHOW_UNIT&&o.u?`<span>${esc(o.u)}</span>`:""}</div><h4>${esc(o.t)}${o.s?'<span class="badge mono">系列</span>':""}</h4>${o.c?`<p class="claim">${esc(o.c)}</p>`:""}${o.v?`<a class="watch mono" href="${esc(o.v)}" target="_blank" rel="noopener">${esc(o.vt)} →</a>`:""}</article>`).join("")+"</div></div>"}
+ $("years").innerHTML=h||'<p class="hint">目前沒有選任何一條線。</p>'}
+function draw(){chips();grid();years()}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.l;
+ if(on.size===Object.keys(LINES).length){on.clear();on.add(k)}
+ else if(on.has(k)){on.delete(k);if(!on.size)Object.keys(LINES).forEach(x=>on.add(x))}
+ else on.add(k);draw()});
+draw();
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
